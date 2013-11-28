@@ -109,18 +109,22 @@ The datatype of the resulting literal is defined by the pattern processing but u
 name | action
 --- | ---
 `string(p)` | coerce to string
+`lowerCase(p)` | map case of a string
+`upperCase(p)` | map case of a string
+`slug(p)` | convert string to safe URI segment
 `lang(p,'en')` | language tagged literal
 `integer(p)` | coerce to integer
 `year(p)` | coerce to xsd:gyear
 `split(p,',')` | split into an array of values where regex? matches
-`$row` | row number
-`$uuid` | uuid corresponding to row
+`$row.id` | row number
+`$row.uuid` | uuid corresponding to row
 `bnode(p)` | blank node for this row identified by pattern
-`slug(p)` | convert string to safe URI segment
 `asList(p)` | convert single or array of values into an RDF list value
 `lookup(p, source)` | convert to a URI by lookup in source map
 `lastsegment(p)` | last segment of of URI or URI shaped string
 `regex(p, regex)` | first capture group of a regex
+
+Redesign to use dot notation.
 
 ### Column reference
 
