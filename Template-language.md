@@ -64,11 +64,11 @@ Note that it's possible to structure the layout and templates so that some infor
 ### Parameterized template
 
     {
-        "map" : {"parameter-name" : "data-column", ...},
+        "bind" : {"parameter-name" : "pattern", ...},
         "template" : "template-name"
     }
 
-Applies the named template in a context in which the variable `parameter-name` is bound to the value of column `data-column`. This allows a template to be reused on data with different column names. 
+Applies the named template in a context in which the variable `parameter-name` is bound to a pattern value, which may be simply a column value. This allows a template to be reused on data with different column names. 
 
 ### Data Cube map
 
