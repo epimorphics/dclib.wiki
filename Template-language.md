@@ -18,7 +18,7 @@ All template types allow basic metadata:
     }
 
 The `columns` field describes which columns must be present in the data for the template to apply.
-May be auto generated the template description, need not be explicitly provided.
+May be auto generated the template description, need not be explicitly provided. If it is provided then can override the auto generation - may add columns which act as signals but don't generate output, or imply that columns are optional.
 
 ### Composite
 
