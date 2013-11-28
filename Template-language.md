@@ -13,7 +13,8 @@ All template types allow basic metadata:
     {
         "name" : "t1",
         "description" : "I am a template",
-        "columns" : ["c1, ...]
+        "columns" : ["c1, ...],
+        "sources" : [ {source}, ....]
     }
 
 The `columns` field describes which columns must be present in the data for the template to apply.
@@ -58,11 +59,11 @@ The datatype of the resulting literal is defined by the pattern processing but u
 
 ### Patterns
 
-    "{$column}"
-    "string"
-    "42"
-    "fn(pattern,pattern,...)"
-    "= javascript"
+    $column
+    string
+    42
+    fn(pattern,pattern,...)
+    = javascript
 
 ### Functions
 
