@@ -39,9 +39,35 @@ If a required template doesn't match the row then that's an error. The entries i
 
 Generates a single resource with a set of property values. All the keys except `@id` are treated as URI patterns defining the property to attach. Value patterns can generate multiple values.
 
+### Nested hierarchy
+
+    {
+        "parent-link" : "<org:subOrganizationOf>" ,
+        "child-link" : "<org:hasSubOrganization>" ,
+        "_1" : { template for level 1 entries } ,
+        "_2" : { template for level 2 entries } ,
+        ...
+    }
+
+Use this for hierarchies like organization trees or SKOS concept schemes. For any level in the hierarchy a set of columns provides the information to describe it (name, id etc). Different columns are used for different levels with a blank in the parent column. For example:
+
+id1 | name1 | id2 | name2
+---|---|---|---
+1 | region 1 | | 
+ | | 1a | area a
+ | | 1b | area b
+2 | region 2 | | 
+ | | 2a | area a
+
+Note that it's possible to structure the layout and templates so that some information is always in the same columns at every level. Just need at least one column per level to signal what level it's at.
+
 ### Data Cube map
 
 TBD  Give URI of a DSD in the metadata and somewhere provide the mapping from component to column.
+
+### Top level
+
+Top level of specification can be an array of templates, all of which are required.
 
 ## Value patterns
 
@@ -49,7 +75,11 @@ URI template:
 
     "<http://example.com/{pattern}/{pattern}>"
 
-If, after pattern substitution, this looks like a qname then any prefixes will be expanded
+If, after pattern substitution, this looks like a qname then any prefixes will be expanded.
+
+Reverse property template:
+
+    "^<http://example.com/{pattern}/{pattern}>"
 
 Literal template:
 
@@ -78,11 +108,12 @@ name | action
 `$uuid` | uuid corresponding to row
 `bnode(p)` | blank node for this row identified by pattern
 `slug(p)` | convert string to safe URI segment
+`asList(p)` | convert single or array of values into an RDF list value
 `lookup(p, source)` | convert to a URI by lookup in source map
 
 ### Column reference
 
-Column names are normalized, fold to lower case, replace white space sequences and '(' ')' with "_".
+Column names are normalized, fold to lower case, replace white space sequences and punctuation with "_". 
 
 ## Sources
 
