@@ -7,7 +7,7 @@ Available as a direct java call but intended for use in web applications.
 Inputs:
    * source csv
    * optional converter name
-   * optional key/value pairs for customizing the conversion - there may be some well-known keys such as "base" for base URI or relative URI
+   * optional key/value pairs for customizing the conversion - some defined keys such as "base" for base URI
    * optional converter template (template.template) file
    * optional metadata file (metadata.ttl)
    * optional auxiliary template files (*.template)
@@ -31,6 +31,7 @@ The processing environment comprises:
    * the source csv to be converted
    * the top level template to apply (may be supplied in call, looked up by name from call or inferred from csv header row)
    * a set of named auxiliary templates
+   * prefix mapping (service specific, plus any mappings defined in the metadata.ttl)
    * a set of named reconciliation source definitions which may refer to external services or to
       * a set of named csv tables
       * a set of named RDF graphs
