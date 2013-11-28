@@ -119,6 +119,8 @@ name | action
 `slug(p)` | convert string to safe URI segment
 `asList(p)` | convert single or array of values into an RDF list value
 `lookup(p, source)` | convert to a URI by lookup in source map
+`lastsegment(p)` | last segment of of URI or URI shaped string
+`regex(p, regex)` | first capture group of a regex
 
 ### Column reference
 
