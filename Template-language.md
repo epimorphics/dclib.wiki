@@ -61,6 +61,15 @@ id1 | name1 | id2 | name2
 
 Note that it's possible to structure the layout and templates so that some information is always in the same columns at every level. Just need at least one column per level to signal what level it's at.
 
+### Parameterized template
+
+    {
+        "map" : {"parameter-name" : "data-column", ...},
+        "template" : "template-name"
+    }
+
+Applies the named template in a context in which the variable `parameter-name` is bound to the value of column `data-column`. This allows a template to be reused on data with different column names. 
+
 ### Data Cube map
 
 TBD  Give URI of a DSD in the metadata and somewhere provide the mapping from component to column.
