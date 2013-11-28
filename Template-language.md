@@ -13,21 +13,21 @@ All template types allow basic metadata:
     {
         "name" : "t1",
         "description" : "I am a template",
-        "columns" : ["c1, ...],
+        "required" : ["c1, ...],
         "sources" : [ {source}, ....]
     }
 
-The `columns` field describes which columns must be present in the data for the template to apply.
-May be auto generated the template description, need not be explicitly provided. If it is provided then can override the auto generation - may add columns which act as signals but don't generate output, or imply that columns are optional.
+The `required` field describes which columns or variable bindings must be present in the data for the template to apply.
+May be auto generated the template description, need not be explicitly provided. If it is provided then can override the auto generation - may add columns which act as signals but don't generate output, or imply that columns are optional. Used in testing template applicability for setting up processing but also in conditional application of template in e.g. hierarchy processing.
 
 ### Composite
 
     {
-        "required" : [...],
-        "optional" : [...]
+        "templates" : [...],
+        "optional-templates" : [...]
     }
 
-If a required template doesn't match the row then that's an error. The entries in the list can be nested template objects or strings which refer to the table to known templates (see [[Processing model]]).
+If one of `templates` doesn't match the row then that's an error. The entries in the list can be nested template objects or strings which refer to the table to known templates (see [[Processing model]]).
         
 ### Resource map
 
