@@ -109,17 +109,18 @@ The datatype of the resulting literal is defined by the pattern processing but u
 
 name | action
 --- | ---
-`string(p)` | coerce to string
-`lowerCase(p)` | map case of a string
-`upperCase(p)` | map case of a string
-`slug(p)` | convert string to safe URI segment
+`x.toString90` | coerce to string
+`x.toLowerCase()` | map case of a string
+`x.toUpperCase()` | map case of a string
+`x.toSegment()` | convert string to safe URI segment
 `lang(p,'en')` | language tagged literal
 `integer(p)` | coerce to integer
 `year(p)` | coerce to xsd:gyear
-`split(p,',')` | split into an array of values where regex? matches
-`$row.id` | row number
+`x.split(',')` | split into an array of values where regex? matches
+`$row.number` | row number
 `$row.uuid` | uuid corresponding to row
-`bnode(p)` | blank node for this row identified by pattern
+`$row.bnode` | blank node corresponding to row
+`$row.bnode(p)` | blank node for this row identified by pattern
 `asList(p)` | convert single or array of values into an RDF list value
 `lookup(p, source)` | convert to a URI by lookup in source map
 `lastsegment(p)` | last segment of of URI or URI shaped string
