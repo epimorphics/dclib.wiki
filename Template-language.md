@@ -98,10 +98,11 @@ The datatype of the resulting literal is defined by the pattern processing but u
 
 ### Patterns
 
-    $column
-    string
+    column
+    'string'
     42
-    fn(pattern,pattern,...)
+    object.method(expr, ...)
+    fn(expr,expr,...)
     = javascript
 
 ### Functions
