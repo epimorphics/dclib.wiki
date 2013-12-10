@@ -22,13 +22,22 @@ May be auto generated the template description, need not be explicitly provided.
 
 ### Composite
 
-    {
+Provides a top level packaging of a set of templates.
+
+    {        
+        "one-offs" : [...],
         "templates" : [...],
-        "optional-templates" : [...]
+        "referenced" : [...]
     }
 
-If one of `templates` doesn't match the row then that's an error. The entries in the list can be nested template objects or strings which refer to the table to known templates (see [[Processing model]]).
-        
+Each entry in the lists can be a template name (found in referenced or the wider execution environment) or an inline template specification.
+
+The _one-offs_ templates are run once (each) on the overall data set. They are useful as a way to generate metadata on the overall collection.
+
+The _templates_ are run on each row of data, any templates that don't match are skipped silently. If no template matches that's an error.
+
+The _referenced_ templates are there to resolve template names used in the other templates.
+
 ### Resource map
 
     {
