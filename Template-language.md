@@ -25,7 +25,8 @@ May be auto generated the template description, need not be explicitly provided.
 Provides a top level packaging of a set of templates.
 
     {       
-        "globals" : {"var" : "value"},
+        "type"  : "Composite",
+        "bind" : {"var" : "value"},
         "oneOffs" : [...],
         "templates" : [...],
         "referenced" : [...]
@@ -43,7 +44,7 @@ The _referenced_ templates are there to resolve template names used in the other
 
     {
         "@id" : "uri-pattern", 
-        "uriPattern" : "value-pattern",
+        "uri-pattern" : "value-pattern",
         ...
     }
 
@@ -52,6 +53,7 @@ Generates a single resource with a set of property values. All the keys except `
 ### Nested hierarchy
 
     {
+        "type" : "hiearchy",
         "parentLink" : "<org:subOrganizationOf>" ,
         "childLink" : "<org:hasSubOrganization>" ,
         "topLink" : "<skos:hasTopConcept>" ,
@@ -76,6 +78,7 @@ Note that it's possible to structure the layout and templates so that some infor
 ### Parameterized template
 
     {
+        "type" : "let",
         "bind" : {"parameter-name" : "pattern", ...},
         "template" : "template-name"
     }
