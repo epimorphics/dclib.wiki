@@ -53,8 +53,8 @@ Generates a single resource with a set of property values. All the keys except `
     {
         "parent-link" : "<org:subOrganizationOf>" ,
         "child-link" : "<org:hasSubOrganization>" ,
-        "_1" : { template for level 1 entries } ,
-        "_2" : { template for level 2 entries } ,
+        "0" : { template for top level entries } ,
+        "1" : { template for second level entries } ,
         ...
     }
 
