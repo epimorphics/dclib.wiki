@@ -25,7 +25,7 @@ May be auto generated the template description, need not be explicitly provided.
 Provides a top level packaging of a set of templates.
 
     {        
-        "one-offs" : [...],
+        "oneOffs" : [...],
         "templates" : [...],
         "referenced" : [...]
     }
@@ -42,7 +42,7 @@ The _referenced_ templates are there to resolve template names used in the other
 
     {
         "@id" : "uri-pattern", 
-        "uri-pattern" : "value-pattern",
+        "uriPattern" : "value-pattern",
         ...
     }
 
@@ -51,8 +51,8 @@ Generates a single resource with a set of property values. All the keys except `
 ### Nested hierarchy
 
     {
-        "parent-link" : "<org:subOrganizationOf>" ,
-        "child-link" : "<org:hasSubOrganization>" ,
+        "parentLink" : "<org:subOrganizationOf>" ,
+        "childLink" : "<org:hasSubOrganization>" ,
         "0" : { template for top level entries } ,
         "1" : { template for second level entries } ,
         ...
@@ -146,8 +146,8 @@ Column names are normalized, fold to lower case, replace white space sequences a
 ### Lookup in graph or remote SPARQL endpoint:
 
     {
-        "source-type" : "graph | sparql",
-        "source-id"  : "uri or local name",
+        "sourceType" : "graph | sparql",
+        "sourceId"  : "uri or local name",
         "path"  : "sparql path"
     }
 
@@ -156,7 +156,7 @@ The path is a SPARQL path expression, which can use prefixes from the prefix env
 ### Lookup in named table 
 
     {
-        "source-type" : "table",
+        "sourceType" : "table",
         "key"  : "key column name",
         "value"  : "value column name"
     }
@@ -164,8 +164,8 @@ The path is a SPARQL path expression, which can use prefixes from the prefix env
 ### Use open-refine style reconciliation API
 
     {
-        "source-type" : "reconcile",
-        "source-id"  : "url",
+        "sourceType" : "reconcile",
+        "sourceId"  : "url",
         "threshold"  : "confidence value threshold"
     }
 
