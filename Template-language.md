@@ -53,7 +53,7 @@ Generates a single resource with a set of property values. All the keys except `
 ### Nested hierarchy
 
     {
-        "type" : "hiearchy",
+        "type" : "Hierarchy",
         "parentLink" : "<org:subOrganizationOf>" ,
         "childLink" : "<org:hasSubOrganization>" ,
         "topLink" : "<skos:hasTopConcept>" ,
@@ -78,7 +78,7 @@ Note that it's possible to structure the layout and templates so that some infor
 ### Parameterized template
 
     {
-        "type" : "let",
+        "type" : "Let",
         "bind" : {"parameter-name" : "pattern", ...},
         "template" : "template-name"
     }
