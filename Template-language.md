@@ -24,7 +24,8 @@ May be auto generated the template description, need not be explicitly provided.
 
 Provides a top level packaging of a set of templates.
 
-    {        
+    {       
+        "globals" : {"var" : "value"},
         "oneOffs" : [...],
         "templates" : [...],
         "referenced" : [...]
