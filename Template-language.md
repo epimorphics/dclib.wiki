@@ -53,6 +53,8 @@ Generates a single resource with a set of property values. All the keys except `
     {
         "parentLink" : "<org:subOrganizationOf>" ,
         "childLink" : "<org:hasSubOrganization>" ,
+        "topLink" : "<skos:hasTopConcept>" ,
+        "invTopLink" : "<skos:topConceptOf>" ,
         "0" : { template for top level entries } ,
         "1" : { template for second level entries } ,
         ...
