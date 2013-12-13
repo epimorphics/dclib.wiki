@@ -124,7 +124,7 @@ The datatype of the resulting literal is defined by the pattern processing but u
 
 name | action
 --- | ---
-`x.toString90` | coerce to string
+`x.toString()` | coerce to string
 `x.toLowerCase()` | map case of a string
 `x.toUpperCase()` | map case of a string
 `x.toSegment()` | convert string to safe URI segment
@@ -138,7 +138,7 @@ name | action
 `$row.bnode(p)` | blank node for this row identified by pattern
 `asList(p)` | convert single or array of values into an RDF list value
 `lookup(p, source)` | convert to a URI by lookup in source map
-`lastsegment(p)` | last segment of of URI or URI shaped string
+`lastSegment(p)` | last segment of of URI or URI shaped string
 `regex(p, regex)` | first capture group of a regex
 
 Redesign to use dot notation.
