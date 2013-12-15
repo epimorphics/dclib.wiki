@@ -157,8 +157,11 @@ Column names are normalized, fold to lower case, replace white space sequences a
         "sourceType" : "CSV",
         "source" : "filename",
         "key"  : "key column name",
-        "value"  : "value column name"
+        "value"  : "value column name",
+        "makeURI" : true  
     }
+
+`makeURI` is an optional flag which, if true, will cause the result value to be treated as a URI. Without this then only values enclosed in "<...>" will be treated as URIs.
 
 ### Lookup in an RDF graph
 
