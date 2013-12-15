@@ -14,7 +14,6 @@ All template types allow basic metadata:
         "name" : "t1",
         "description" : "I am a template",
         "required" : ["c1, ...],
-        "sources" : [ {source}, ....]
     }
 
 The `required` field describes which columns or variable bindings must be present in the data for the template to apply.
@@ -27,12 +26,13 @@ Provides a top level packaging of a set of templates.
     {       
         "type"  : "Composite",
         "bind" : {"var" : "value"},
-        "oneOffs" : [...],
-        "templates" : [...],
-        "referenced" : [...]
+        "oneOffs" : [...],   # array or inline template object
+        "templates" : [...],   # array or inline template object
+        "referenced" : [...],
+        "sources" : [ {source}, ....]
     }
 
-Each entry in the lists can be a template name (found in referenced or the wider execution environment) or an inline template specification.
+The value for each of `oneOffs` and `templates` can be a simple template object or an array of templates, each entry in the array can be an inline template or a name (found in referenced or the wider execution environment).
 
 The _one-offs_ templates are run once (each) on the overall data set. They are useful as a way to generate metadata on the overall collection.
 
@@ -128,20 +128,22 @@ name | action
 `x.toLowerCase()` | map case of a string
 `x.toUpperCase()` | map case of a string
 `x.toSegment()` | convert string to safe URI segment
-`lang(p,'en')` | language tagged literal
-`integer(p)` | coerce to integer
-`year(p)` | coerce to xsd:gyear
 `x.split(',')` | split into an array of values where regex? matches
 `$row.number` | row number
 `$row.uuid` | uuid corresponding to row
 `$row.bnode` | blank node corresponding to row
 `$row.bnode(p)` | blank node for this row identified by pattern
-`asList(p)` | convert single or array of values into an RDF list value
-`lookup(p, source)` | convert to a URI by lookup in source map
-`lastSegment(p)` | last segment of of URI or URI shaped string
-`regex(p, regex)` | first capture group of a regex
-
-Redesign to use dot notation.
+`x.map(source)` | convert to a URI by lookup in source map
+`x.map(source, true)` | convert to a URI by lookup in source map, a valid result is required if the match can't be find then that's an error
+`x.lastSegment(p)` | last segment of of URI or URI shaped string
+`x.substring(start)` | sub string which omits the first `start` characters
+`x.substring(start, end)` | sub string from `start` to `end` index
+`x.regex(regex)` | first capture group of a regex
+`x.matches(regex)` | true if the regular express matches the lexical form of the value
+`x.lang('en')` | coerce to a language tagged literal - Not implemented.
+`x.en()` | coerce to a language tagged literal with language "en"- Not implemented.
+`x.toInteger()` | coerce to integer- Not implemented.
+`x.toYear()` | coerce to xsd:gyear- Not implemented.
 
 ### Column reference
 
@@ -149,23 +151,35 @@ Column names are normalized, fold to lower case, replace white space sequences a
 
 ## Sources
 
+### Lookup in a CSV table
+
+    {
+        "sourceType" : "CSV",
+        "source" : "filename",
+        "key"  : "key column name",
+        "value"  : "value column name"
+    }
+
+### Lookup in an RDF graph
+
+    {
+        "sourceType" : "RDF",
+        "source" : "filename",
+        "key"  : "property whose value will be matched",
+        "value"  : "property whose value is the result, omit if the root resource is the result"
+    }
+
 ### Lookup in graph or remote SPARQL endpoint:
 
     {
-        "sourceType" : "graph | sparql",
-        "sourceId"  : "uri or local name",
+        "sourceType" : "sparql",
+        "source"  : "uri",
         "path"  : "sparql path"
     }
 
 The path is a SPARQL path expression, which can use prefixes from the prefix environment, which connects the resource to the key value being looked up.
 
-### Lookup in named table 
-
-    {
-        "sourceType" : "table",
-        "key"  : "key column name",
-        "value"  : "value column name"
-    }
+Not implemented.
 
 ### Use open-refine style reconciliation API
 
@@ -175,6 +189,6 @@ The path is a SPARQL path expression, which can use prefixes from the prefix env
         "threshold"  : "confidence value threshold"
     }
 
-
+Not implemented.
 
 
