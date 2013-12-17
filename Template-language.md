@@ -169,7 +169,8 @@ Column names are normalized, fold to lower case, replace white space sequences a
         "sourceType" : "RDF",
         "source" : "filename",
         "key"  : "property whose value will be matched",
-        "value"  : "property whose value is the result, omit if the root resource is the result"
+        "value"  : "property whose value is the result, omit if the root resource is the result",
+        "type" : "optional rdf:type which all matches are required to have"
     }
 
 ### Lookup in graph or remote SPARQL endpoint:
