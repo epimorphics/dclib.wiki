@@ -109,7 +109,7 @@ Literal template:
 
     "I {pattern} am a literal"
 
-The datatype of the resulting literal is defined by the pattern processing but uses linkedcsv conventions for integers, decimals and data-times (other than year). So: `"42"` is an integer `"string(42)"` is a string.
+The datatype of the resulting literal is defined by the pattern processing but uses linkedcsv conventions for integers, decimals and data-times (other than year). So: `"42"` is an integer.
 
 ### Patterns
 
@@ -118,7 +118,6 @@ The datatype of the resulting literal is defined by the pattern processing but u
     42
     object.method(expr, ...)
     fn(expr,expr,...)
-    = javascript
 
 ### Functions
 
