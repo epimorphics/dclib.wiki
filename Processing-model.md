@@ -47,3 +47,9 @@ Web invocation:
 Return options:
    * directly returns converted RDF as Turtle (200) or returns human readable HTML page of conversion errors (400)
    * return location of an asynchronous status monitor through which the processing progress can be tracked and eventually provides a URL for download of the result
+
+## Command line packaging
+
+    java -jar dclib.jar [--debug] template.json data.csv 
+
+Takes a single self-context template (which may be composite), no global context, and transforms the given csv file to generate a ttl result on stdout (or a set of error messages).
