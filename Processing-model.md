@@ -1,47 +1,49 @@
-_Note: these pages are design outlines, only a small subset may be implemented._
+## Basic processing model
 
-## Invocation
+    context x template x CSV stream -> StreamRDF
 
-Available as a direct java call but intended for use in web applications. 
+### Context
 
-Inputs:
-   * source csv
-   * optional converter name
-   * optional key/value pairs for customizing the conversion - some defined keys such as "base" for base URI
-   * optional converter template (template.template) file
-   * optional metadata file (metadata.ttl)
-   * optional auxiliary template files (*.template)
-   * optional auxiliary data files for reconciliation (_*.csv, *.ttl)
-   * optional auxiliary java script files for use in template (*.js)
+This provides:
+
+element | Notes
+--- | ---
+templates | set of global templates that can be called by name
+bindings | set of default global variable bindings
+prefixes | default RDF prefix mapping
+sources | set of reconciliation sources that can be referred to by templates
+parent | parent context
+
+In the command line tool there is no global context.
+
+In a web service version we would expect a nest of contexts with default global context extended by a user- or project- specific context.
+
+### Template
+
+The template can be a _composite_ template which allows for variable bindings and in-line definition of other sources and templates.
+
+See [[Template language]]
+
+### Processing
+
+If there are any _one-off_ templates these are run to general global data/datadata.
+
+Then the input is processed one line at a time to generate a set of triple outputs. Hierarchical templates may retain state of last prior parent for each level of hierarchy.
+
+Triples only at this point. No support for multiple named graphs from a single process.
+
+The outputs can be streamed or aggregated into an RDF model.
+
+## Web service packaging
+
+_Not implemented_
  
 Web invocation:
    * supply converter names and key value pairs using query parameters
    * POST single csv file
-   * POST single zip file containing source csv plus zero or more auxiliary files
+   * POST single zip file containing source csv plus zero or more templates and auxiliary files
    * POST multi-part form data containing source csv plus zero or more auxiliary files
 
 Return options:
    * directly returns converted RDF as Turtle (200) or returns human readable HTML page of conversion errors (400)
    * return location of an asynchronous status monitor through which the processing progress can be tracked and eventually provides a URL for download of the result
-
-## Processing model
-
-The processing environment comprises:
-
-   * the source csv to be converted
-   * the top level template to apply (may be supplied in call, looked up by name from call or inferred from csv header row)
-   * a set of named auxiliary templates
-   * prefix mapping (service specific, plus any mappings defined in the metadata.ttl)
-   * a set of named reconciliation source definitions which may refer to external services or to
-      * a set of named csv tables
-      * a set of named RDF graphs
-
-This environment is assembled from templates, sources and data in the service itself (possibly both global and user specific) plus the invocation payload.
-
-The source is then processed row by row (or record by record if go that route?).
-
-Top level template is applied at each row, which may involve nested templates which may be conditional on the columns present.  Templates can output multiple resources per row.
-
-Hierarchical templates may retain state of last prior parent for each level of hierarchy.
-
-Resulting RDF is generated as a single graph (transparent whether in memory, stored or streamed). No direct access to generated RDF (TODO is that too much of a limitation? Might we need to refer to generated URIs for earlier rows?). The output also includes the metadata file if provided.
