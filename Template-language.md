@@ -1,5 +1,3 @@
-_Note: these pages are design outlines, only a small subset may be implemented._
-
 Current design expresses the templates in JSON.
 
 Templates can be built out of other templates. This provides both reuse and structuring of optional processing.
