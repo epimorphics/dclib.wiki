@@ -149,6 +149,7 @@ name | action
 `x.substring(start, end)` | sub string from `start` to `end` index
 `x.regex(regex)` | first capture group of a regex
 `x.matches(regex)` | true if the regular express matches the lexical form of the value
+`x.datatype('xsd:short')` | return x as an RDF typed literal whose type URI is the given string, prefix expansion is done and xsd: is always support as a default prefix
 `x.lang('en')` | coerce to a language tagged literal - Not implemented.
 `x.en()` | coerce to a language tagged literal with language "en"- Not implemented.
 `x.toInteger()` | coerce to integer- Not implemented.
