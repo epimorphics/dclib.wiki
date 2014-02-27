@@ -117,11 +117,23 @@ The datatype of the resulting literal is defined by the pattern processing but u
     object.method(expr, ...)
     fn(expr,expr,...)
 
-### Functions
+### Values
+
+In the expression then the values of data cells are represented as wrapped objects which support some useful method operations listed below.
+
+If the cell looks like a number it will be wrapped as a number, otherwise it will be wrapped a string.
+
+The expression evaluator can also handle raw java values. To extract the raw java value from a wrapped object use `x.value`. So, for example, to use arithmetic on a call that looks like a number you would use a pattern such as `{x.value + 1}`.
+
+### Value methods
 
 name | action
 --- | ---
-`x.toString()` | coerce to string
+`x.asString()` | coerce to string
+`x.toString()` | coerce to a raw java string
+`x.asNumber()` | coerce to number (or report an error if this is not possible)
+`x.asBoolean()` | coerce to (raw) boolean 
+`x.value` | return the underlying raw java value for a wrapped value
 `x.toLowerCase()` | map case of a string
 `x.toUpperCase()` | map case of a string
 `x.toSegment()` | convert string to safe URI segment
