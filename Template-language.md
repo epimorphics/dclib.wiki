@@ -123,7 +123,7 @@ In the expression then the values of data cells are represented as wrapped objec
 
 If the cell looks like a number it will be wrapped as a number, otherwise it will be wrapped a string.
 
-The expression evaluator can also handle raw java values. To extract the raw java value from a wrapped object use `x.value`. So, for example, to use arithmetic on a call that looks like a number you would use a pattern such as `{x.value + 1}`.
+The expression evaluator can also handle raw java values. To extract the raw java value from a wrapped object use `x.value`. So, for example, to use arithmetic on a cell that looks like a number you would use a pattern such as `{x.value + 1}`.
 
 ### Value methods
 
