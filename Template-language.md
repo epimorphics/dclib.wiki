@@ -121,7 +121,15 @@ The datatype of the resulting literal is defined by the pattern processing but u
 
 In the expression then the values of data cells are represented as wrapped objects which support some useful method operations listed below.
 
-If the cell looks like a number it will be wrapped as a number, otherwise it will be wrapped a string.
+The source value of a cell will be automatically coerced to numbers or dates if they syntactically look like the corresponding type. To override this use an explicit `asString()` call in the pattern. This processing follows the linked CSV conventions and supports:
+
+   * xsd:integer `[0-9]+`
+   * xsd:decimal `[0-9]+\\.[0-9]+`
+   * xsd:double `[0-9]+(\\.[0-9]+)?[eE][-+]?[0-9]+(\\.[0-9]+)?`
+   * xsd:dateTime
+   * xsd:date
+   * xsd:time
+   * xsd:gYearMonth
 
 The expression evaluator can also handle raw java values. To extract the raw java value from a wrapped object use `x.value`. So, for example, to use arithmetic on a cell that looks like a number you would use a pattern such as `{x.value + 1}`.
 
@@ -133,6 +141,8 @@ name | action
 `x.toString()` | coerce to a raw java string
 `x.asNumber()` | coerce to number (or report an error if this is not possible)
 `x.asBoolean()` | coerce to (raw) boolean 
+`x.asDate('xsd:type')` | coerce to a date or time of the given type - supports `xsd:dateTime`, `xsd:date`, `xsd:time`, `xsd:gYearMonth`, `xsd:gYear`
+`x.asDate('format|format', 'xsd:type')` | parse a value as a date or time, the range of xsd types supports is as above, each format string follows the [Joda Time conventions](http://www.joda.org/joda-time/apidocs/org/joda/time/format/DateTimeFormat.html)
 `x.value` | return the underlying raw java value for a wrapped value
 `x.toLowerCase()` | map case of a string
 `x.toUpperCase()` | map case of a string
@@ -153,8 +163,6 @@ name | action
 `x.datatype('xsd:short')` | return x as an RDF typed literal whose type URI is the given string, prefix expansion is done and xsd: is always support as a default prefix
 `x.lang('en')` | coerce to a language tagged literal - Not implemented.
 `x.en()` | coerce to a language tagged literal with language "en"- Not implemented.
-`x.toInteger()` | coerce to integer- Not implemented.
-`x.toYear()` | coerce to xsd:gyear- Not implemented.
 
 ### Column reference
 
