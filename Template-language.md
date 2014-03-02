@@ -142,7 +142,7 @@ name | action
 `x.asNumber()` | coerce to number (or report an error if this is not possible)
 `x.asBoolean()` | coerce to (raw) boolean 
 `x.asDate('xsd:type')` | coerce to a date or time of the given type - supports `xsd:dateTime`, `xsd:date`, `xsd:time`, `xsd:gYearMonth`, `xsd:gYear`
-`x.asDate('format|format', 'xsd:type')` | parse a value as a date or time, the range of xsd types supports is as above, each format string follows the [Joda Time conventions](http://www.joda.org/joda-time/apidocs/org/joda/time/format/DateTimeFormat.html)
+`x.asDate('format', 'xsd:type')` | parse a value as a date or time, the range of xsd types supported is as above, the format string can be a series of format options separated by &#124;, each format option follows the [Joda Time conventions](http://www.joda.org/joda-time/apidocs/org/joda/time/format/DateTimeFormat.html),
 `x.value` | return the underlying raw java value for a wrapped value
 `x.toLowerCase()` | map case of a string
 `x.toUpperCase()` | map case of a string
