@@ -24,9 +24,10 @@ Provides a top level packaging of a set of templates.
     {       
         "type"  : "Composite",
         "bind" : {"var" : "value"},
+        "prefixes" : {"prefix" : "uri", ...},
         "oneOffs" : [...],   # array or inline template object
         "templates" : [...],   # array or inline template object
-        "referenced" : [...],
+        "referenced" : [...],  
         "sources" : [ {source}, ....]
     }
 
