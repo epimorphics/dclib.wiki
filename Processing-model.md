@@ -50,6 +50,6 @@ Return options:
 
 ## Command line packaging
 
-    java -jar dclib.jar [--debug] template.json data.csv 
+    java -jar dclib.jar [--debug] main-template.json [aux-template.json ...] data.csv 
 
-Takes a single self-context template (which may be composite), no global context, and transforms the given csv file to generate a ttl result on stdout (or a set of error messages).
+Takes a template (which may be composite), zero or more auxilliary templates which can be referred to by name from the main template, and transforms the given csv file to generate a ttl result on stdout (or a set of error messages).
