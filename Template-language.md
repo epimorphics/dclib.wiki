@@ -147,7 +147,8 @@ name | action
 `x.value` | return the underlying raw java value for a wrapped value
 `x.toLowerCase()` | map case of a string
 `x.toUpperCase()` | map case of a string
-`x.toSegment()` | convert string to safe URI segment
+`x.toSegment()` | convert string to safe URI segment (uses '_' in place of punctuation)
+`x.toSegment('x')` | convert string to safe URI segment, as `toSegment()` but then replaces '_' by the given string
 `x.format('%05d')` | format the underlying java value as string using the formatting commands from [java.util.Formatter](http://docs.oracle.com/javase/7/docs/api/java/util/Formatter.html)
 `x.split(',')` | split into an array of values where regex? matches
 `$row.number` | row number
@@ -161,6 +162,7 @@ name | action
 `x.substring(start, end)` | sub string from `start` to `end` index
 `x.regex(regex)` | first capture group of a regex
 `x.matches(regex)` | true if the regular express matches the lexical form of the value
+`x.replaceAll(regex, replacement)` | replace all occurrences of a regular expression in the lexical form
 `x.datatype('xsd:short')` | return x as an RDF typed literal whose type URI is the given string, prefix expansion is done and xsd: is always support as a default prefix
 `x.lang('en')` | coerce to a language tagged literal - Not implemented.
 `x.en()` | coerce to a language tagged literal with language "en"- Not implemented.
