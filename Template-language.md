@@ -167,6 +167,13 @@ name | action
 `x.lang('en')` | coerce to a language tagged literal - Not implemented.
 `x.en()` | coerce to a language tagged literal with language "en"- Not implemented.
 
+If working with raw values (e.g. `{'foo' + bar}`) then the result will be converted to an RDF literal. For additional control over this there are two global functions:
+
+| Function | Use |
+|--|--|
+| `lang(value, 'en')` | Convert a raw result into a language-tagged literal |
+| `datatype(value, 'xsd:integer')` | Convert a raw result in a typed literal of the given xsd: type |
+
 ### Column reference
 
 Column names are normalized, fold to lower case, replace white space sequences and punctuation with "_". 
