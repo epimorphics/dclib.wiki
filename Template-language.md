@@ -14,8 +14,7 @@ All template types allow basic metadata:
         "required" : ["c1, ...],
     }
 
-The `required` field describes which columns or variable bindings must be present in the data for the template to apply.
-May be auto generated the template description, need not be explicitly provided. If it is provided then can override the auto generation - may add columns which act as signals but don't generate output, or imply that columns are optional. Used in testing template applicability for setting up processing but also in conditional application of template in e.g. hierarchy processing.
+The `required` field describes which columns or variable bindings must be present in the data for the template to apply. The field itself is optional. Used in testing template applicability for setting up processing but also in conditional application of template in e.g. hierarchy processing.
 
 ### Composite
 
@@ -38,6 +37,19 @@ The _one-offs_ templates are run once (each) on the overall data set. They are u
 The _templates_ are run on each row of data, any templates that don't match are skipped silently. If no template matches that's an error.
 
 The _referenced_ templates are there to resolve template names used in the other templates.
+
+### Bindings
+
+Both `Composite` and `Let` (*parameterized*) maps allow you to bind variables which can be used in the subsequent template (and any templates that calls).
+
+In both cases the bindings can either be an object of the form:
+
+    { 
+      "variable-name" : "pattern",
+      "variable-name2" : "pattern2",
+    }
+
+Or can be an array of such bindings objects. In the case of an array then each object later in the array can see bindings created by objects earlier in the array. 
 
 ### Resource map
 
@@ -166,6 +178,7 @@ name | action
 `x.datatype('xsd:short')` | return x as an RDF typed literal whose type URI is the given string, prefix expansion is done and xsd: is always support as a default prefix
 `x.lang('en')` | coerce to a language tagged literal - Not implemented.
 `x.en()` | coerce to a language tagged literal with language "en"- Not implemented.
+`nullValue()` | The result is treated the same way that a missing value in a data cell is treated (see below)
 
 If working with raw values (e.g. `{'foo' + bar}`) then the result will be converted to an RDF literal. For additional control over this there are two global functions:
 
@@ -177,6 +190,42 @@ If working with raw values (e.g. `{'foo' + bar}`) then the result will be conver
 ### Column reference
 
 Column names are normalized, fold to lower case, replace white space sequences and punctuation with "_". 
+
+### Missing values
+
+Often source data has empty values for certain columns.
+
+The default processing is that a missing value simply results in values derived from it being missed from the results, but the rest of the template still applies. For example, given data:
+
+label | notation | description
+--|--|--
+entry1 | 1 | A description for entry 1
+entry2 | 2 |
+
+Then a template:
+
+    {
+        "name" : "simple-skos",
+        "@id" : "<{$base}{notation}>",
+        "<rdf:type>" : "<skos:Concept>",
+        "<skos:notation>" : "{notation}",
+        "<dct:description>" : "{description}",
+        "<skos:prefLabel>" : "{label}"
+    }
+
+will generated output like:
+
+    <http://example.com/1>  a  skos:Concept ;
+        skos:notation "1";
+        skos:prefLabel "Entry 1;
+        dct:description  "Description for 1" .
+    <http://example.com/2>  a  skos:Concept ;
+        skos:notation "2";
+        skos:prefLabel "Entry 2" .
+
+Whereas if the `notation` value where missing then there would be no output for that row because the resource URI could not be constructed. For safety, if no template successfully generates applies to a given row then the whole process is deemed to have failed. 
+
+Using the `required` field you can force the template to explicitly test that a value is present for the given row before applying the template. So if `description` were required then the template would not apply to the second row in this example and the processing would fail unless there were any alternative template which did match.
 
 ## Sources
 
