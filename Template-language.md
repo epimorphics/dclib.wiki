@@ -213,12 +213,13 @@ Then a template:
         "<skos:prefLabel>" : "{label}"
     }
 
-will generated output like:
+will generate output like:
 
     <http://example.com/1>  a  skos:Concept ;
         skos:notation "1";
         skos:prefLabel "Entry 1;
         dct:description  "Description for 1" .
+
     <http://example.com/2>  a  skos:Concept ;
         skos:notation "2";
         skos:prefLabel "Entry 2" .
