@@ -182,8 +182,8 @@ name | action
 
 If working with raw values (e.g. `{'foo' + bar}`) then the result will be converted to an RDF literal. For additional control over this there are two global functions:
 
- Function | Use 
---|--
+Function | Use 
+---|---
 `lang(value, 'en')` | Convert a raw result into a language-tagged literal 
 `datatype(value, 'xsd:integer')` | Convert a raw result in a typed literal of the given xsd: type 
 
@@ -198,7 +198,7 @@ Often source data has empty values for certain columns.
 The default processing is that a missing value simply results in values derived from it being missed from the results, but the rest of the template still applies. For example, given data:
 
 label | notation | description
---|--|--
+---|---|---
 entry1 | 1 | A description for entry 1
 entry2 | 2 |
 
