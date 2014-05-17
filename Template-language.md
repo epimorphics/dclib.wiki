@@ -224,7 +224,7 @@ will generate output like:
         skos:notation "2";
         skos:prefLabel "Entry 2" .
 
-Whereas if the `notation` value where missing then there would be no output for that row because the resource URI could not be constructed. For safety, if no template successfully generates applies to a given row then the whole process is deemed to have failed. 
+Whereas if the `notation` value were missing then there would be no output for that row because the resource URI could not be constructed. For safety, if no template successfully generates applies to a given row then the whole process is deemed to have failed. 
 
 Using the `required` field you can force the template to explicitly test that a value is present for the given row before applying the template. So if `description` were required then the template would not apply to the second row in this example and the processing would fail unless there were any alternative template which did match.
 
