@@ -177,7 +177,7 @@ name | action
 `x.matches(regex)` | true if the regular express matches the lexical form of the value
 `x.replaceAll(regex, replacement)` | replace all occurrences of a regular expression in the lexical form
 `x.datatype('xsd:short')` | return x as an RDF typed literal whose type URI is the given string, prefix expansion is done and xsd: is always support as a default prefix
-`x.lang('en')` | coerce to a language tagged literal - Not implemented.
+`x.lang('en')` | coerce to a language tagged literal.
 `x.en()` | coerce to a language tagged literal with language "en"- Not implemented.
 `nullValue()` | The result is treated the same way that a missing value in a data cell is treated (see below)
 
