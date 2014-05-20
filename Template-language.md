@@ -119,6 +119,8 @@ Reverse property template:
 Literal template:
 
     "I {pattern} am a literal"
+    "lang {pattern} string@en"
+    "non-lang string@@en"
 
 ### Patterns
 
@@ -178,8 +180,7 @@ name | action
 `x.matches(regex)` | true if the regular express matches the lexical form of the value
 `x.replaceAll(regex, replacement)` | replace all occurrences of a regular expression in the lexical form
 `x.datatype('xsd:short')` | return x as an RDF typed literal whose type URI is the given string, prefix expansion is done and xsd: is always support as a default prefix
-`x.lang('en')` | coerce to a language tagged literal.
-`x.en()` | coerce to a language tagged literal with language "en"- Not implemented.
+`x.lang('en')` | coerce to a language tagged literal (using trailing `@en` may be easier)
 `nullValue()` | The result is treated the same way that a missing value in a data cell is treated (see below)
 `print(expr)` | Log the value of the expression to the execution trace and return it. Useful for template development to check whether a value is what you expect
 `abort()` | Abort the current pattern evaluation and template
@@ -188,7 +189,7 @@ If working with raw values (e.g. `{'foo' + bar}`) then the result will be conver
 
 Function | Use 
 ---|---
-`lang(value, 'en')` | Convert a raw result into a language-tagged literal 
+`lang(value, 'en')` | Convert a raw result into a language-tagged literal (using trailing `@en` may be easier)
 `datatype(value, 'xsd:integer')` | Convert a raw result in a typed literal of the given xsd: type 
 
 ### Column reference
@@ -277,4 +278,3 @@ Not implemented.
     }
 
 Not implemented.
-
