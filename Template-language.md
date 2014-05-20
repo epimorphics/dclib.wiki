@@ -32,7 +32,7 @@ Provides a top level packaging of a set of templates.
 
 The value for each of `oneOffs` and `templates` can be a simple template object or an array of templates, each entry in the array can be an inline template or a name (found in referenced or the wider execution environment).
 
-The _one-offs_ templates are run once (each) on the overall data set. They are useful as a way to generate metadata on the overall collection.
+The _one-offs_ templates are run once (each) on the overall data set. They are useful as a way to generate metadata on the overall collection. The environment in which they run will contain a *peek* at the first row of column values.
 
 The _templates_ are run on each row of data, any templates that don't match are skipped silently. If no template matches that's an error.
 
