@@ -168,8 +168,9 @@ name | action
 `$row.uuid` | uuid corresponding to row
 `$row.bnode` | blank node corresponding to row
 `$row.bnode(p)` | blank node for this row identified by pattern
-`x.map(source)` | convert to a URI by lookup in source map
-`x.map(source, true)` | convert to a URI by lookup in source map, a valid result is required if the match can't be find then that's an error
+`x.map('source')` | convert to a URI by lookup in source map
+`x.map('source', true)` | convert to a URI by lookup in source map, a valid result is required if the match can't be find then that's an error
+`x.map(['source1', ... 'sourcen'], default)` | convert to a URI by lookup in sequence of source maps, if it fails to match in any of them then returns the default value (which can be `nullValue()` or `abort()`)
 `x.lastSegment(p)` | last segment of of URI or URI shaped string
 `x.substring(start)` | sub string which omits the first `start` characters
 `x.substring(start, end)` | sub string from `start` to `end` index
@@ -180,6 +181,8 @@ name | action
 `x.lang('en')` | coerce to a language tagged literal.
 `x.en()` | coerce to a language tagged literal with language "en"- Not implemented.
 `nullValue()` | The result is treated the same way that a missing value in a data cell is treated (see below)
+`print(expr)` | Log the value of the expression to the execution trace and return it. Useful for template development to check whether a value is what you expect
+`abort()` | Abort the current pattern evaluation and template
 
 If working with raw values (e.g. `{'foo' + bar}`) then the result will be converted to an RDF literal. For additional control over this there are two global functions:
 
