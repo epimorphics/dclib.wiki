@@ -163,7 +163,7 @@ name | action
 `x.toUpperCase()` | map case of a string
 `x.toSegment()` | convert string to safe URI segment (uses '_' in place of punctuation)
 `x.toSegment('x')` | convert string to safe URI segment, as `toSegment()` but then replaces '_' by the given string
-`x.toCleanSegment()` | variant on toSegment('-') which converts to lower case, reduces sequences of punctuation to a single '-' and strings any trailing "-"
+`x.toCleanSegment()` | variant on toSegment('-') which converts to lower case, strips `'` characters, reduces remaining sequences of punctuation to a single '-' and strips any trailing "-"
 `x.format('%05d')` | format the underlying java value as string using the formatting commands from [java.util.Formatter](http://docs.oracle.com/javase/7/docs/api/java/util/Formatter.html)
 `x.split(',')` | split into an array of values where regex? matches
 `$row.number` | row number
