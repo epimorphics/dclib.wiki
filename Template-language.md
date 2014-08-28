@@ -121,6 +121,18 @@ Literal template:
     "I {pattern} am a literal"
     "lang {pattern} string@en"
     "non-lang string@@en"
+    "non-lang string\\@en"
+    "foo^^xsd:string"
+    "foo^^<http://example.com/literal>"
+    "not typed string\\^^rest of string"
+
+Any of the special characters ('<', '>', '^', '{', '}') may be used in a plain string by means of the '\' escape character. To put a '\' in a JSON string you need "\\" because \ is also used at the JSON level. So for example:
+
+    "\\<foo>"
+
+is an plain literal "<foo>" not a URI resource.
+
+The backslash escaping only applies to those special characters, in other cases it appears in the string as a `\`. This is useful when defining things like regular expressions.
 
 ### Patterns
 
