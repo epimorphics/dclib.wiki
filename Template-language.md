@@ -169,7 +169,7 @@ name | action
 `x.asNumber()` | coerce to number (or report an error if this is not possible)
 `x.asBoolean()` | coerce to (raw) boolean 
 `x.asDate('xsd:type')` | coerce to a date or time of the given type - supports `xsd:dateTime`, `xsd:date`, `xsd:time`, `xsd:gYearMonth`, `xsd:gYear`
-`x.asDate('format', 'xsd:type')` | parse a value as a date or time, the range of xsd types supported is as above, the format string can be a series of format options separated by &#124;, each format option follows the [Joda Time conventions](http://www.joda.org/joda-time/apidocs/org/joda/time/format/DateTimeFormat.html),
+`x.asDate('format', 'xsd:type')` | parse a value as a date or time, the range of xsd types supported is as above, the format string can be a series of format options separated by &#124;, each format option follows the [Joda Time conventions](http://www.joda.org/joda-time/apidocs/org/joda/time/format/DateTimeFormat.html)
 `x.value` | return the underlying raw java value for a wrapped value
 `x.toLowerCase()` | map case of a string
 `x.toUpperCase()` | map case of a string
@@ -191,9 +191,11 @@ name | action
 `x.regex(regex)` | first capture group of a regex
 `x.matches(regex)` | true if the regular express matches the lexical form of the value
 `x.replaceAll(regex, replacement)` | replace all occurrences of a regular expression in the lexical form
+`x.year` `x.month` `x.day` `x.hour` `x.minute` `x.fullSecond` `x.second` | access the components of a date or date time. The `fullSecond` is the integer number of full seconds whereas the `second` value is a decimal including fractional seconds
+`x.outputReference()` | for a date or dateTime this a set of output triples describing the corresponding day, month and year using the reference time ontology and URI set
 `x.datatype('xsd:short')` | return x as an RDF typed literal whose type URI is the given string, prefix expansion is done and xsd: is always support as a default prefix
 `x.lang('en')` | coerce to a language tagged literal (using trailing `@en` may be easier)
-`round(2.7)` | round a number
+`round(2.7)` | round a number to an integer
 `nullValue()` | The result is treated the same way that a missing value in a data cell is treated (see below)
 `value(expr)` | Wrap a plain value for further scripting
 `print(expr)` | Log the value of the expression to the execution trace and return it. Useful for template development to check whether a value is what you expect
