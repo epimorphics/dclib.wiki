@@ -6,7 +6,7 @@ The primary benefits of Yaml in templates are:
    * allows comments (`#`)
    * allows multi-line patterns - use literals (`|`) or folded-literals (`>`) with indenting
 
-The Yaml also offers a more readable syntax for lists and objects which may be preferred.
+The Yaml also offers a more readable syntax for lists and objects which may be preferred. See [snakeyaml documentation](https://code.google.com/p/snakeyaml/wiki/Documentation#YAML_syntax) for a more readable intro to YAML than the specification.
 
 For example, the template:
 
