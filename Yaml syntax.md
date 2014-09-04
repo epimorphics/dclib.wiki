@@ -1,6 +1,6 @@
 Templates files whose name ends in `.yaml` will be parsed as [YAML](http://yaml.org/spec/1.1/) rather than JSON source.
 
-Most JSON templates files can be treated as YAML without modification. The primary issue to be aware of is that Yaml processor used does not allow tabs, not even outside of actual data content, replace by spaces.
+Most JSON templates files can be treated as YAML without modification. The primary issue to be aware of is that the Yaml processor used does not allow tabs, not even outside of actual data content, so replace any tabs by spaces.
 
 The primary benefits of Yaml in templates are:
    * allows comments (`#`)
