@@ -42,8 +42,8 @@ templates :
  - required     : [ "label" ]
    "@id"        : <{$base}/{notation}>
    <rdf:type>   : <skos:Concept>
-   <foo:label>  : {label}
-   <foo2:label> : {label}
+   <foo:label>  : "{label}"
+   <foo2:label> : "{label}"
 ```
 or
 
@@ -59,8 +59,8 @@ templates :
  - required     : [ "label" ]
    "@id"        : <{$base}/{notation}>
    <rdf:type>   : <skos:Concept>
-   <foo:label>  : {label}
-   <foo2:label> : {label}
+   <foo:label>  : "{label}"
+   <foo2:label> : "{label}"
 ```
 
 An example of long literals is:
