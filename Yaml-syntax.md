@@ -63,8 +63,6 @@ templates :
    <foo2:label> : {label}
 ```
 
-which is shorter and a little more readable (apart from the annoying need to quote `@id`).
-
 An example of long literals is:
 
 ```yaml
