@@ -1,9 +1,8 @@
-
 It is possible to map input values to normalized resources buy looking them up in a mapping source.
 
 The `map` functions that do this are listed in [[Pattern language]].
 
-The definitions of the mapping sources are given in the template. 
+The definitions of the mapping sources are given in the template using one of the formats outlined below.
 
 ## Sources
 
