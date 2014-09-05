@@ -1,4 +1,4 @@
-Templates are expressed in JSON or YAML surface syntax. This page uses JSON as the lowest common denominator but YAML has the advantage of allowing comments and multi-line literals.
+Templates are expressed in JSON or [[YAML syntax]]. This page uses JSON as the lowest common denominator but YAML has the advantage of allowing comments and multi-line literals.
 
 Templates can be built out of other templates. This provides both reuse and structuring of optional processing.
 
