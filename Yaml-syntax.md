@@ -63,6 +63,8 @@ templates :
    <foo2:label> : "{label}"
 ```
 
+Note that literal quotes (`'` `"` or multi-line literals `>` or `|`) are needed for patterns starting with `{` otherwise YAML will mistake this for the start of a nested object.
+
 An example of long literals is:
 
 ```yaml
