@@ -192,7 +192,7 @@ name | action
 `x.matches(regex)` | true if the regular express matches the lexical form of the value
 `x.replaceAll(regex, replacement)` | replace all occurrences of a regular expression in the lexical form
 `x.year` `x.month` `x.day` `x.hour` `x.minute` `x.fullSecond` `x.second` | access the components of a date or date time. The `fullSecond` is the integer number of full seconds whereas the `second` value is a decimal including fractional seconds
-`x.outputReference()` | for a date or dateTime this a injects a set of output triples describing the corresponding day, month and year using the reference time ontology and URI set, it returns the date value unchanged
+`x.referenceTime()` | for a date or dateTime this a injects a set of output triples describing the corresponding day, month and year using the reference time ontology and URI set, it returns the date value unchanged
 `x.datatype('xsd:short')` | return x as an RDF typed literal whose type URI is the given string, prefix expansion is done and xsd: is always support as a default prefix
 `x.lang('en')` | coerce to a language tagged literal (using trailing `@en` may be easier)
 `round(2.7)` | round a number to an integer
