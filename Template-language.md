@@ -270,8 +270,11 @@ Using the `required` field you can force the template to explicitly test that a 
         "source" : "filename",
         "key"  : "property whose value will be matched",
         "value"  : "property whose value is the result, omit if the root resource is the result",
-        "type" : "optional rdf:type which all matches are required to have"
+        "type" : "optional rdf:type which all matches are required to have",
+        "enrich" : "*"
     }
+
+The `enrich` value is optional. It causes additional properties of the matched resource to be retrieved from the graph and added to the conversion output. If the spec is `*` then a description of the matched result will be added to the output RDF. If it is a property name or list of property names then just the value(s) of those properties will be added.
 
 ### Lookup in graph or remote SPARQL endpoint:
 
