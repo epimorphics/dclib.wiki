@@ -133,7 +133,7 @@ name | action
 `x.toString()` | coerce to a raw java string
 `x.asNumber()` | coerce to number (or report an error if this is not possible)
 `x.asBoolean()` | coerce to (raw) boolean 
-`x.asDate('xsd:type')` | coerce to a date or time of the given type - supports `xsd:dateTime`, 
+`x.asDate('xsd:type')` | coerce to a date or time of the given type - supports `xsd:dateTime`, `xsd:date`, `xsd:time`, `xsd:gYearMonth`, `xsd:gYear`
 `x.value` | return the underlying raw java value for a wrapped value
 `x.datatype('xsd:short')` | return x as an RDF typed literal whose type URI is the given string, prefix expansion is done and xsd: is always support as a default prefix
 `x.lang('en')` | coerce to a language tagged literal (using trailing `@en` may be easier)
@@ -142,7 +142,6 @@ name | action
 
 name | action
 --- | ---
-`xsd:date`, `xsd:time`, `xsd:gYearMonth`, `xsd:gYear`
 `x.asDate('format', 'xsd:type')` | parse a value as a date or time, the range of xsd types supported is as above, the format string can be a series of format options separated by &#124;, each format option follows the [Joda Time conventions](http://www.joda.org/joda-time/apidocs/org/joda/time/format/DateTimeFormat.html)
 `x.year` `x.month` `x.day` `x.hour` `x.minute` `x.fullSecond` `x.second` | access the components of a date or date time. The `fullSecond` is the integer number of full seconds whereas the `second` value is a decimal including fractional seconds
 `x.referenceTime()` | for a date or dateTime this a injects a set of output triples describing the corresponding day, month and year using the reference time ontology and URI set, it returns the date value as a reference time resource (an instant or a day)
