@@ -78,10 +78,10 @@ Value | Meaning
 ---|---
 `$row` | Object which allows access to row number and to bNodes corresponding to the row (see below)
 `$base` | If set this is the base URI for resources generated in the conversion, it is up to the calling environment to supply this if needed
-`$dataset` | If `$base` is set then this is an RDF node corresponding to that base
+`$dataset` | If `$base` is set then this is an RDF resource corresponding to that base URI
 `$filename` | The name of the source file being converted (with no associated)
 `$filebasename` | The base name of the file being converted, this is normally the file name with the extension and any timestamp stripped. In a webapp setting this is typically the file supplied by the uploading browser
-`$root` | In a resource map template this is an RDF node corresponding to the `@id` for the current row
+`$root` | In a resource map template this is an RDF resource corresponding to the `@id` for the current row
 
 
 ### Missing values
@@ -203,3 +203,6 @@ Function | Use
 ---|---
 `lang(value, 'en')` | Convert a raw result into a language-tagged literal (using trailing `@en` may be easier)
 `datatype(value, 'xsd:integer')` | Convert a raw result in a typed literal of the given xsd: type 
+
+## Scripted access to RDF nodes
+
