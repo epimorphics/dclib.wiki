@@ -206,3 +206,25 @@ Function | Use
 
 ## Scripted access to RDF nodes
 
+Sometimes we need to test or access the RDF data already generated, for example when data has been fetched from a remote resource. This is only possible in the converter is working in non-streaming mode.
+
+For ease of scripting you can create a wrapped RDFNode (using `asRDFNode`) which supports the following methods. In each case the properties can be specified by strings (using the prefixes available to the converter) or as other RDFNodes.
+
+Method | Returns
+---|---
+`r.connectedNodes(path)` | A list of nodes connected to this one via the given SPARQL path expression
+`r.getPropertyValue(prop)` | Get a single value for the property
+`r.listPropertyValues(prop)` | A list of all values of the property
+`r.listProperties()` |  A list of property value pairs, each entry in the list is an object with a `.prop` and `.values` bean method
+`r.listInLinks(prop)` | A list of a nodes which link to this one via the given property
+`r.listInLinks()` | A list of property value pairs giving the property and resource(s) which link to this one
+`r.isResource()` | Test if this node is a RDF resource
+`r.isLiteral()` | Test if this node is a literal
+`r.isList()` | Test is this node is an RDF list
+`r.asList()` | Return the values in the RDF list as a plain Java list of wrapped RDF nodes
+`r.datatype` | The data of the literal (if this is a literal)
+`r.language` | The language tag of the literal (if this is a lang-tagged literal)
+`r.lexicalForm` | The lexical form of the literal (if this is a literal)
+`r.name` | A name for the node. For a literal this will be its lexical form. For a resource this will be the best match out of a set of possible label/name properties.
+`r.uRI` or `r.getURI()` | The URI of the resource (if this is a resource)
+`r.hasResourceValue(prop,val)` | Test if the value of the given property is a resource with the given URI, the val can be an qname style abbreviated URI
