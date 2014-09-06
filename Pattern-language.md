@@ -26,7 +26,7 @@ Any of the special characters ('<', '>', '^', '{', '}') may be used in a plain s
 
     "\\<foo>"
 
-is an plain literal "<foo>" not a URI resource.
+is an plain literal "&lt;foo>" not a URI resource.
 
 The backslash escaping only applies to those special characters, in other cases it appears in the string as a `\`. This is useful when defining things like regular expressions.
 
@@ -50,7 +50,13 @@ Scripts are easy to write when using the YAML surface syntax.
 
 ## Values
 
-In the pattern expression then the values of data cells are represented as wrapped objects which support some useful method operations listed below.
+The values which can be accessed in the expression are provided from:
+
+   * global context values
+   * the cell values from the current row of the input file
+   * values bound by can calling templates 
+
+In all cases the values are normally wrapped objects which support some useful method operations listed below.
 
 The source value of a cell will be automatically coerced to numbers or dates if they syntactically look like the corresponding type. To override this use an explicit `asString()` call in the pattern. This processing follows the linked CSV conventions and supports:
 
@@ -64,9 +70,19 @@ The source value of a cell will be automatically coerced to numbers or dates if 
 
 The expression evaluator can also handle raw java values. To extract the raw java value from a wrapped object use `x.value`. So, for example, to use arithmetic on a cell that looks like a number you would use a pattern such as `{x.value + 1}`.
 
-### Column reference
-
 Column names are normalized, fold to lower case, replace white space sequences and punctuation with "_". 
+
+### Global values
+
+Value | Meaning
+---|---
+`$row` | Object which allows access to row number and to bNodes corresponding to the row (see below)
+`$base` | If set this is the base URI for resources generated in the conversion, it is up to the calling environment to supply this if needed
+`$dataset` | If `$base` is set then this is an RDF node corresponding to that base
+`$filename` | The name of the source file being converted (with no associated)
+`$filebasename` | The base name of the file being converted, this is normally the file name with the extension and any timestamp stripped. In a webapp setting this is typically the file supplied by the uploading browser
+`$root` | In a resource map template this is an RDF node corresponding to the `@id` for the current row
+
 
 ### Missing values
 
