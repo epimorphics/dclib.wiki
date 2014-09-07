@@ -228,3 +228,20 @@ Method | Returns
 `r.name` | A name for the node. For a literal this will be its lexical form. For a resource this will be the best match out of a set of possible label/name properties.
 `r.uRI` or `r.getURI()` | The URI of the resource (if this is a resource)
 `r.hasResourceValue(prop,val)` | Test if the value of the given property is a resource with the given URI, the val can be an qname style abbreviated URI
+
+As an example here is a (Yaml format) template which fetches OS district or county URIs and returns the corresponding County an `rdf:value` annotation:
+
+```yaml
+name              : RDFNode processing test case
+required          : ["id" ]
+"@id"             : <{id.fetch()}>
+<rdf:value>       : |
+    { {
+        var x = $root.asRDFNode();
+        if (x.hasResourceValue('rdf:type','http://data.ordnancesurvey.co.uk/ontology/admingeo/County')) {
+           return x
+        } else {
+           return x.getPropertyValue('http://data.ordnancesurvey.co.uk/ontology/admingeo/inCounty')
+        }
+    } }
+```
