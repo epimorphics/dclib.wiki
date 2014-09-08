@@ -206,10 +206,11 @@ name | action
 
 Sometimes we need to test or access the RDF data already generated, for example when data has been fetched from a remote resource. This is only possible in the converter is working in non-streaming mode.
 
-To help in this situation the following methods are supported (note that it is no longer necessary to further wrap the values using `asRDFNode` to access these functions). In each case where a property values is required this may be given by a uri string, a qname string (using the prefixes defined for the conversion) or another value that is an RDF node.
+To help in this situation the following methods are supported (note that it is no longer necessary to further wrap the values using `asRDFNode()` to access these functions). In each case where a property values is required this may be given by a uri string, a qname string (using the prefixes defined for the conversion) or another value that is an RDF node.
 
 Method | Returns
 ---|---
+`string.asRDFNode()` | Treat a string as a URI and convert it to an RDF Node value 
 `r.connectedNodes(path)` | A list of nodes connected to this one via the given SPARQL path expression
 `r.getPropertyValue(prop)` | Get a single value for the property
 `r.listPropertyValues(prop)` | A list of all values of the property
