@@ -180,14 +180,6 @@ name | action
 `x.map('source', true)` | convert to a URI by lookup in source map, a valid result is required if the match can't be find then that's an error
 `x.map(['source1', ... 'sourcen'], default)` | convert to a URI by lookup in sequence of source maps, if it fails to match in any of them then returns the default value (which can be `nullValue()` or `abort()`)
 
-### RDF fetch and processing
-
-name | action
---- | ---
-`x.fetch()` | treats x as a URI, fetches that as RDF and injects and returned statements into the output graph
-`x.fetch('prop', ... 'prop')` | fetches the RDF from x as above but only injects the values of the given properties into the output graph
-`x.asRDFNode()` | Converts the value to an RDFNode within the output graph. This supports scripting-friendly methods to access and test properties of resources. See below.
-
 ### Miscellaneous
 
 name | action
@@ -205,11 +197,14 @@ Function | Use
 `lang(value, 'en')` | Convert a raw result into a language-tagged literal (using trailing `@en` may be easier)
 `datatype(value, 'xsd:integer')` | Convert a raw result in a typed literal of the given xsd: type 
 
-## Scripted access to RDF nodes
+### RDF fetch and processing
 
-Sometimes we need to test or access the RDF data already generated, for example when data has been fetched from a remote resource. This is only possible in the converter is working in non-streaming mode.
+name | action
+--- | ---
+`x.fetch()` | treats x as a URI, fetches that as RDF and injects and returned statements into the output graph
+`x.fetch('prop', ... 'prop')` | fetches the RDF from x as above but only injects the values of the given properties into the output graph
 
-For ease of scripting you can create a wrapped RDFNode (using `asRDFNode`) which supports the following methods. In each case the properties can be specified by strings (using the prefixes available to the converter) or as other RDFNodes.
+Sometimes we need to test or access the RDF data already generated, for example when data has been fetched from a remote resource. This is only possible in the converter is working in non-streaming mode. To help in this situation the following methods are supported (note that it is no longer necessary to further wrap the values using `asRDFNode` to access these functions).
 
 Method | Returns
 ---|---
