@@ -82,6 +82,7 @@ Value | Meaning
 `$filename` | The name of the source file being converted (with no associated)
 `$filebasename` | The base name of the file being converted, this is normally the file name with the extension and any timestamp stripped. In a webapp setting this is typically the file supplied by the uploading browser
 `$root` | In a resource map template this is an RDF resource corresponding to the `@id` for the current row
+`$exectime` | A date-timestamp for the overall execution, remains constant throughout the conversion, useful for e.g. setting `dct:modified` values
 
 
 ### Missing values
