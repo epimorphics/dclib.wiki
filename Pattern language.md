@@ -79,7 +79,7 @@ Value | Meaning
 `$row` | Object which allows access to row number and to bNodes corresponding to the row (see below)
 `$base` | If set this is the base URI for resources generated in the conversion, it is up to the calling environment to supply this if needed
 `$dataset` | If `$base` is set then this is an RDF resource corresponding to that base URI
-`$filename` | The name of the source file being converted (with no associated)
+`$filename` | The name of the source file being converted (just local file name, no path component)
 `$filebasename` | The base name of the file being converted, this is normally the file name with the extension and any timestamp stripped. In a webapp setting this is typically the file supplied by the uploading browser
 `$root` | In a resource map template this is an RDF resource corresponding to the `@id` for the current row
 `$exectime` | A date-timestamp for the overall execution, remains constant throughout the conversion, useful for e.g. setting `dct:modified` values
