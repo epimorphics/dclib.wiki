@@ -204,7 +204,9 @@ name | action
 `x.fetch()` | treats x as a URI, fetches that as RDF and injects and returned statements into the output graph
 `x.fetch('prop', ... 'prop')` | fetches the RDF from x as above but only injects the values of the given properties into the output graph
 
-Sometimes we need to test or access the RDF data already generated, for example when data has been fetched from a remote resource. This is only possible in the converter is working in non-streaming mode. To help in this situation the following methods are supported (note that it is no longer necessary to further wrap the values using `asRDFNode` to access these functions).
+Sometimes we need to test or access the RDF data already generated, for example when data has been fetched from a remote resource. This is only possible in the converter is working in non-streaming mode.
+
+To help in this situation the following methods are supported (note that it is no longer necessary to further wrap the values using `asRDFNode` to access these functions). In each case where a property values is required this may be given by a uri string, a qname string (using the prefixes defined for the conversion) or another value that is an RDF node.
 
 Method | Returns
 ---|---
