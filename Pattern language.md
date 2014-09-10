@@ -246,3 +246,35 @@ required          : ["id" ]
         }
     } }
 ```
+
+## Functions
+
+It is possible to create small, reusable single-argument functions to reduce repetition in templates.
+
+This is done by binding a variable to a pattern of the form:
+
+    {= expr; expr; ...; expr}
+
+where the expressions are Jexel statements forming a script. These can refer to a variable `$$` which will be passed in from when the function is applied. The value of the function application will be the value of the last `expr` or the value of any `return` statement.
+
+To use this function then within a later pattern it can be called using:
+
+    { f.apply(x) }
+
+where `f` is the variable t which the function was bound and `x` is the value to be passed to the function. The environment visible to the function will be that in place at the time the function was created plus the calling argument `$$`.
+
+For example:
+
+```yaml
+name : Test emission of namespace URIs
+type : Composite
+bind : 
+   - "$base" : "<http://example.com/test>"
+   - "$ns" : "{= asResource($$).replaceAll('[#/]$','')}"
+templates :
+   - "@id" : "{$base}"
+     "<rdf:type>"  : "<void:Dataset>"
+     "<rdf:value2>" : "{$ns.apply('dct:')}"
+```
+
+This creates a reusable function `ns` which expands a namespace string to a URL for a vocabulary (with trailing # or / removed).
