@@ -128,6 +128,7 @@ Using the `required` field you can force the template to explicitly test that a 
 
 name | action
 --- | ---
+`x.append(y)`  | concatenate two strings
 `x.toLowerCase()` | map case of a string
 `x.toUpperCase()` | map case of a string
 `x.toSegment()` | convert string to safe URI segment (uses '_' in place of punctuation)
