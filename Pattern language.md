@@ -180,7 +180,7 @@ name | action
 `x.map('source', true)` | convert to a URI by lookup in source map, a valid result is required if the match can't be find then that's an error
 `x.map(['source1', ... 'sourcen'], default)` | convert to a URI by lookup in sequence of source maps, if it fails to match in any of them then returns the default value (which can be `nullValue()` or `abort()`)
 
-### Miscellaneous
+### Global functions
 
 name | action
 --- | ---
@@ -189,6 +189,7 @@ name | action
 `value(expr)` | Wrap a plain value for further scripting
 `print(expr)` | Log the value of the expression to the execution trace and return it. Useful for template development to check whether a value is what you expect
 `abort()` | Abort the current pattern evaluation and template
+`asResource('dct:')` | Convert a string to a RDF Resource node, the string will have any prefixes expanded
 
 If working with raw values (e.g. `{'foo' + bar}`) then the result will be converted to an RDF literal. For additional control over this there are two global functions:
 
