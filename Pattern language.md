@@ -162,6 +162,8 @@ name | action
 --- | ---
 `x.asDate('format', 'xsd:type')` | parse a value as a date or time, the range of xsd types supported is as above, the format string can be a series of format options separated by &#124;, each format option follows the [Joda Time conventions](http://www.joda.org/joda-time/apidocs/org/joda/time/format/DateTimeFormat.html)
 `x.year` `x.month` `x.day` `x.hour` `x.minute` `x.fullSecond` `x.second` | access the components of a date or date time. The `fullSecond` is the integer number of full seconds whereas the `second` value is a decimal including fractional seconds
+`x.plusYearDays(years,days)` `x.minusYearDays(years,days)` | add or subtract a number of days or years to a date time
+`x.plus(hours, minutes, seconds)` `x.minus(hours, minutes, seconds)` | add or subtract a number of hours, minutes and seconds to a date time
 `x.referenceTime()` | for a date or dateTime this a injects a set of output triples describing the corresponding day, month and year using the reference time ontology and URI set, it returns the date value as a reference time resource (an instant for a `xsd:dateTime`, a day for a `xsd:date` or a year for a `xsd:gYear`)
 
 ### Row variables
