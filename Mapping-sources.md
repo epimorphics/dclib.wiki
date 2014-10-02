@@ -31,6 +31,15 @@ The definitions of the mapping sources are given in the template using one of th
 
 The `enrich` value is optional. It causes additional properties of the matched resource to be retrieved from the graph and added to the conversion output. If the spec is `*` then a description of the matched result will be added to the output RDF. If it is a property name or list of property names then just the value(s) of those properties will be added.
 
+### Lookup in an RDF graph via sparql
+
+    {
+        "sourceType" : "RDFSparql",
+        "source" : "filename",
+        "query":  "SELECT ?key ?value ?other WHERE {...} "
+    }
+
+Specifies a mapping table by extracting it from an RDF source file via a SPARQL query. The query should return a binding for the string use as a key (`?key`)
 ### Lookup in graph or remote SPARQL endpoint:
 
     {
