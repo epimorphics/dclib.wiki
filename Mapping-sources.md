@@ -39,7 +39,10 @@ The `enrich` value is optional. It causes additional properties of the matched r
         "query":  "SELECT ?key ?value ?other WHERE {...} "
     }
 
-Specifies a mapping table by extracting it from an RDF source file via a SPARQL query. The query should return a binding for the string use as a key (`?key`)
+Specifies a mapping table by extracting it from an RDF source file via a SPARQL query. The query should return a binding for the string use as a key (`?key`) and a binding for the value to return from the map (`?value`). Other values may also be extracted and retrieved via the extended map call (`x.map(source, var, required)`).
+
+Note: In the current implementation then keys will be looked up by exact match with no lexical normalization.
+
 ### Lookup in graph or remote SPARQL endpoint:
 
     {
