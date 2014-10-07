@@ -11,10 +11,13 @@ All template types allow basic metadata:
     {
         "name" : "t1",
         "description" : "I am a template",
-        "required" : ["c1, ...],
+        "required" : ["c1", ...],
+        "requiredColumns" : ["c1", ...]
     }
 
 The `required` field describes which columns or variable bindings must be present in the data for the template to apply. The field itself is optional. Used in testing template applicability for setting up processing but also in conditional application of template in e.g. hierarchy processing.
+
+The `requiredColumns` field (also optional) gives column names which must be present in the data for the template to apply. A data set may pass the `requiredColumns` test but still contain null values in the corresponding columns, whereas `requried` tests each row to ensure that there is a value present for the that column.
 
 ### Composite
 
