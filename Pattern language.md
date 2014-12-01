@@ -170,6 +170,22 @@ name | action
 `x.referenceTime()` | for a date or dateTime this a injects a set of output triples describing the corresponding day, month and year using the reference time ontology and URI set, it returns the date value as a reference time resource (an instant for a `xsd:dateTime`, a day for a `xsd:date` or a year for a `xsd:gYear`)
 `x.referenceTimeWeek()` | for a date or dateTime this a injects a set of output triples describing the corresponding day, month and year using the reference time ontology and URI set, it returns the week containing this date as a reference time resource
 
+### Geo support
+
+name | action
+---|---
+`fromLatLon(latvar, lonvar)` | Construct a geo point from a WGS84 lat/lon pair of input values
+`fromLatLonRaw(55.5, -1.5)` | Construct a geo point from a WGS84 lat/lon pair immediate values
+`fromEastingNorthing(Evar, Nvar)` | Construct a geo point from an OS easting/northing pair of input values
+`fromEastingNorthingRaw(651234, 512345)` | Construct a geo point from an OS easting/northing pair immediate values
+`fromGridRef(gridrefvar)` | Construct a geo point from a grid reference input string
+`fromGridRefRaw('NU 29157 23009')` | Construct a geo point from a grid reference immediate string
+`point.easting` | Return the Easting value of a geo point
+`point.northing` | Return the Northing value of a geo point
+`point.lat` | Return the WGS84 lat value of a geo point
+`point.long` | Return the WGS84 lon value of a geo point
+`point.gridRef` | Return the OS grid reference for a geo point
+
 ### Row variables
 
 name | action
