@@ -27,6 +27,7 @@ Provides a top level packaging of a set of templates.
         "type"  : "Composite",
         "bind" : {"var" : "value"},
         "prefixes" : {"prefix" : "uri", ...},
+        "onlyIf" : "{pattern}",
         "oneOffs" : [...],   # array or inline template object
         "templates" : [...],   # array or inline template object
         "referenced" : [...],  
@@ -40,6 +41,8 @@ The _one-offs_ templates are run once (each) on the overall data set. They are u
 The _templates_ are run on each row of data, any templates that don't match are skipped silently. If no template matches that's an error.
 
 The _referenced_ templates are there to resolve template names used in the other templates.
+
+The optional `onlyIf` guard causes the pattern to be skipped the result of the pattern is anything other than boolean true.
 
 ### Bindings
 
