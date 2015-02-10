@@ -169,6 +169,8 @@ name | action
 `x.toLocalTime()` | Converts the date time to the timezone of the current local and returns a local date time preserving the instant. For example, running a date time of `2014-09-24T14:20:30Z` in a locale which is 1 hour ahead of UTC will give a date time `2014-09-24T15:20:30`.
 `x.referenceTime()` | for a date or dateTime this a injects a set of output triples describing the corresponding day, month and year using the reference time ontology and URI set, it returns the date value as a reference time resource (an instant for a `xsd:dateTime`, a day for a `xsd:date` or a year for a `xsd:gYear`)
 `x.referenceTimeWeek()` | for a date or dateTime this a injects a set of output triples describing the corresponding day, month and year using the reference time ontology and URI set, it returns the week containing this date as a reference time resource
+`x.diffMilliSeconds('other')` | Returns the number of milliseconds between two date/dateTime values 'x' and 'other'.
+`x.diffWholeDays('other')` | Calculates the number of whole days between the start of two dates or dateTimes, 'x' and 'other'. 
 
 ### Geo support
 
