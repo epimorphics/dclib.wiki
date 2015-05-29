@@ -195,7 +195,7 @@ name | action
 `$row.number` | row number
 `$row.uuid` | uuid corresponding to row
 `$row.bnode` | blank node corresponding to row
-`$row.bnode(p)` | blank node for this row identified by pattern
+`$row.bnodeFor(p)` | blank node for this row identified by pattern.  A pattern can be a simple string.
 
 ### Mapping and reconcilation
 
