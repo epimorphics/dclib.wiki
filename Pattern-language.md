@@ -150,6 +150,7 @@ name | action
 `x.asString()` | coerce to string
 `x.toString()` | coerce to a raw java string
 `x.asNumber()` | coerce to number (or report an error if this is not possible)
+`x.asDecimal()` | coerce to number (or report an error if this is not possible) and then coerce the number to be a decimal (i.e. converts both integers and floats to decimals)
 `x.asBoolean()` | coerce to (raw) boolean 
 `x.asDate('xsd:type')` | coerce to a date or time of the given type - supports `xsd:dateTime`, `xsd:date`, `xsd:time`, `xsd:gYearMonth`, `xsd:gYear`
 `x.value` | return the underlying raw java value for a wrapped value
