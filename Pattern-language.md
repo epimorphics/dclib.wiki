@@ -142,6 +142,7 @@ name | action
 `x.regex(regex)` | first capture group of a regex
 `x.matches(regex)` | true if the regular express matches the lexical form of the value
 `x.replaceAll(regex, replacement)` | replace all occurrences of a regular expression in the lexical form
+`x.digest('alg',base64)` | computes a digest string for the string value of `x`. <br/>`'alg'`:  an optional string valued parameter that carries the name of the requested digest algorithm, see [java.security.MessageDigest](https://docs.oracle.com/javase/7/docs/api/java/security/MessageDigest.html). Default value **'MD5'** <br/>`base64`: an optional boolean valued parameter. `true` requests a base64 encode result, `false` request a hexadecimal encoded result. Default value: **`false`**.
 
 ### Coercions
 
