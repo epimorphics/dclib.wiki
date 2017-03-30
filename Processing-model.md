@@ -68,7 +68,7 @@ In both cases `[options]` can include:
 
 | Option | Meaning |
 |---|---|
-| `--debug | Generate (verbose) debug information at each step |
+| `--debug` | Generate (verbose) debug information at each step |
 | `--streaming` | Stream the output, without this the data is generated in memory first and then written out. |
 | `--ntriples` | Output as N-Triples rather than Turtle, in batch mode output files will have suffix `.nt` or `.nt.gz` |
-| --abortIfRowFails | Force the conversion to fail if a conversion fails to find a template for some row |
+| `--abortIfRowFails` | Force the conversion to fail if a conversion fails to find a template for some row |
