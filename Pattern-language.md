@@ -258,16 +258,6 @@ Method | Returns
 `r.uRI` or `r.getURI()` | The URI of the resource (if this is a resource)
 `r.hasResourceValue(prop,val)` | Test if the value of the given property is a resource with the given URI, the val can be an qname style abbreviated URI
 
-## Functions
-
-It is possible to create small, reusable single-argument functions to reduce repetition in templates.
-
-This is done by binding a variable to a pattern of the form:
-
-    {= expr; expr; ...; expr}
-
-where the expressions are Jexel statements forming a script. These can refer to a variable `$$` which will be passed in from when the function is applied. The value of the function application will be the value of the last `expr` or the value of any `return` statement.
-
 
 As an example here is a (Yaml format) template which fetches OS district or county URIs and returns the corresponding County an `rdf:value` annotation:
 
@@ -285,6 +275,17 @@ required          : ["id" ]
         }
     } }
 ```
+
+## Functions
+
+It is possible to create small, reusable single-argument functions to reduce repetition in templates.
+
+This is done by binding a variable to a pattern of the form:
+
+    {= expr; expr; ...; expr}
+
+where the expressions are Jexel statements forming a script. These can refer to a variable `$$` which will be passed in from when the function is applied. The value of the function application will be the value of the last `expr` or the value of any `return` statement.
+
 
 To use this function then within a later pattern it can be called using:
 
