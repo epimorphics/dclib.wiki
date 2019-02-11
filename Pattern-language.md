@@ -257,6 +257,8 @@ Method | Returns
 `r.name` | A name for the node. For a literal this will be its lexical form. For a resource this will be the best match out of a set of possible label/name properties.
 `r.uRI` or `r.getURI()` | The URI of the resource (if this is a resource)
 `r.hasResourceValue(prop,val)` | Test if the value of the given property is a resource with the given URI, the val can be an qname style abbreviated URI
+`r.addPropertyValue(prop,value)` | Add the given property value to node `r`. `prop` may be a string or a variable and is subject to prefix expansion; `value` may be a string or a variable and is not subject to prefix expansion. 
+`r.addObjectPropertyValue(prop,value)` | Add the given property value to node `r`. Both `prop` and `value` maybe strings or variables. Both are subject to prefix expansion so that prefixed names may be used to provide specify RDF URI nodes for `value`. 
 
 
 As an example here is a (Yaml format) template which fetches OS district or county URIs and returns the corresponding County an `rdf:value` annotation:
