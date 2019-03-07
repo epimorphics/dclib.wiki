@@ -204,10 +204,11 @@ name | action
 
 name | action
 --- | ---
-`x.map('source')` | convert to a URI by lookup in source map
-`x.map('source', true)` | convert to a URI by lookup in source map, a valid result is required if the match can't be find then that's an error
-`x.map('source', 'var', true|false)` | convert to a URI by lookup in source map, the returned result will be the secondary value `var` (in the case of an RDFSparql source then this is the name of the SPARQL variable whose binding is to be returned
-`x.map(['source1', ... 'sourcen'], default)` | convert to a URI by lookup in sequence of source maps, if it fails to match in any of them then returns the default value (which can be `nullValue()` or `abort()`)
+`x.map('source')` | convert to a URI by lookup the best (first) fit value for given key in source map
+`x.map('source', true)` | convert to a URI by lookup the best (first) fit value for given key in source map, a valid result is required if the match can't be find then that's an error
+`x.map('source', 'var', true/false)` | convert to a URI by lookup the best (first) fit value for given key in source map, the returned result will be the secondary value `var` (in the case of an RDFSparql source then this is the name of the SPARQL variable whose binding is to be returned
+`x.map(['source1', ... 'sourcen'], default)` | convert to a URI by lookup the best (first) fit value for given key in sequence of source maps, if it fails to match in any of them then returns the default value (which can be `nullValue()` or `abort()`)
+`x.mapToAll('source')` | convert to a set of URIs by getting all mapped values for given key in source map
 
 ### Global functions
 
