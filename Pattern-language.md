@@ -220,6 +220,7 @@ name | action
 `print(expr)` | Log the value of the expression to the execution trace and return it. Useful for template development to check whether a value is what you expect
 `abort()` | Abort the current pattern evaluation and template
 `asResource('dct:')` | Convert a string to a RDF Resource node, the string will have any prefixes expanded
+`bnodeFor(key)` | Create or return a bnode for a given row independent key 
 
 If working with raw values (e.g. `{'foo' + bar}`) then the result will be converted to an RDF literal. For additional control over this there are two global functions:
 
