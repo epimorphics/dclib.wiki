@@ -7,3 +7,7 @@ Supports conversion of CSV files to RDF using templates (written in JSON or YAML
    * [[Pattern language]]    
    * [[Mapping sources]]
    * [[Processing model]]
+
+---
+
+   * [[Tips and Tricks]]
