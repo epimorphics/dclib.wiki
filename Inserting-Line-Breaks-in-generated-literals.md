@@ -1,12 +1,10 @@
-# Inserting Line Breaks in generated literals
-
-## **;tldr** 
+# **;tldr** 
 
 Use of inline '`\n`' and '`\r`' characters work in YAML/JSON literals, but *not* in DCLIB pattern expressions i.e. "`{ pattern-expression }`". 
 
 Unicode literals '`\u000a`' and '`\u000d`' used in place of '`\n`' and '`\r`' respectively *DO* work as expected in all cases.
 
-## Detail
+# Detail
 
 Inserting line breaks i.e. '`\n`' characters into 'statically' created pattern values is straight forward:
 
